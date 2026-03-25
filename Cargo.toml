@@ -1,0 +1,46 @@
+[package]
+name = "ai-desktop-compositor"
+version = "0.1.0"
+edition = "2021"
+description = "AI-driven Wayland compositor with MCP server"
+license = "MIT"
+repository = "https://github.com/Ronnietag/ai-desktop-compositor"
+
+[dependencies]
+# Wayland compositor
+wlroots = "0.18"
+wayland-server = "0.31"
+smith-ay = "0.4"  # For MIT-SHM X11 compatibility
+
+# MCP server
+mcp-server = "0.4"
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Error handling
+anyhow = "1"
+thiserror = "2"
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+env_logger = "0.11"
+
+[dev-dependencies]
+tempfile = "3"
+mockall = "0.13"
+
+[[bin]]
+name = "ai-desktop-compositor"
+path = "src/main.rs"
+
+[[bin]]
+name = "compositor-mcp-server"
+path = "src/mcp/main.rs"
